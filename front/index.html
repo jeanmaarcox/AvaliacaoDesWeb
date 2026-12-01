@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Controle de Estoque</h1>
+
+    <form id="form">
+      <input type="hidden" id="id">
+
+      <input type="text" id="produto" placeholder="Produto" >
+
+      <select id="tipo">
+        <option value="E">Entrada</option>
+        <option value="S">Saída</option>
+      </select>
+
+      <input type="number" id="quantidade" placeholder="Quantidade" >
+      <input type="text" id="responsavel" placeholder="Responsável" >
+
+      <button type="submit">Salvar</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Produto</th>
+          <th>Tipo</th>
+          <th>Quantidade</th>
+          <th>Responsável</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="lista"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
