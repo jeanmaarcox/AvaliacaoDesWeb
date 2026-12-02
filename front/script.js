@@ -1,6 +1,6 @@
 const API = "http://localhost:3000/api/movimentacao/";
 
-// LISTAR (GET)
+// funcao listar
 async function listar() {
   const resposta = await fetch(API);
   const movimentacoes = await resposta.json();
@@ -26,9 +26,33 @@ async function listar() {
         </td>
       </tr>`;
   });
+
+  await listarEstoque();
 }
 
-// SALVAR: cadastra (POST) ou altera (PUT)
+// aqui vejo saldo atual do produto
+async function listarEstoque() {
+  const resposta = await fetch("http://localhost:3000/api/estoque");
+  const produtos = await resposta.json();
+  const tabelaEstoque = document.getElementById("estoque");
+
+  tabelaEstoque.innerHTML = "";
+
+  produtos.forEach(item => {
+    const linha = document.createElement("tr");
+    const celulaProduto = document.createElement("td");
+    const celulaSaldo = document.createElement("td");
+
+    celulaProduto.textContent = item.produto;
+    celulaSaldo.textContent = item.saldo;
+
+    linha.appendChild(celulaProduto);
+    linha.appendChild(celulaSaldo);
+    tabelaEstoque.appendChild(linha);
+  });
+}
+
+
 document.getElementById("form").addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -60,7 +84,7 @@ document.getElementById("form").addEventListener("submit", async function (event
   listar();
 });
 
-// EDITAR: busca pelo id (GET) e preenche o formulário
+
 async function editar(id) {
   const resposta = await fetch(API + id);
   const m = await resposta.json();
@@ -72,7 +96,7 @@ async function editar(id) {
   document.getElementById("responsavel").value = m.responsavel;
 }
 
-// EXCLUIR (DELETE)
+
 async function excluir(id) {
   await fetch(API + id, { method: "DELETE" });
   listar();

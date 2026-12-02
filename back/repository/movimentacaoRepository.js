@@ -34,4 +34,22 @@ function excluir(id) {
   movimentacoes = movimentacoes.filter(m => m.id != id);
 }
 
-module.exports = { listar, buscar, cadastrar, alterar, excluir };
+function listarEstoque() {
+  const estoque = new Map();
+
+  for (const m of movimentacoes) {
+    const produto = m.produto.trim();
+    const chave = produto.toLocaleLowerCase("pt-BR");
+    const item = estoque.get(chave) || { produto, saldo: 0 };
+
+    item.saldo += m.tipo === "E"
+      ? Number(m.quantidade)
+      : -Number(m.quantidade);
+
+    estoque.set(chave, item);
+  }
+
+  return [...estoque.values()];
+}
+
+module.exports = { listar, buscar, cadastrar, alterar, excluir, listarEstoque };
